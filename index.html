@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Editkaro.in — Portfolio</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container hero-top-inner">
+      <h1 class="site-title">Editkaro.in Portfolio</h1>
+      <p class="site-sub">Showcasing the best video edits and social media content</p>
+      <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav id="primaryNav" aria-label="Primary">
+        <ul class="main-nav">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>We Craft Scroll-Stopping Videos</h1>
+        <p>Short-form, long-form, gaming edits, eCommerce ads, documentaries, and more.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#portfolio">View Work</a>
+          <a class="btn ghost" href="#contact">Book a Call</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="preview-card" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Video preview">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-panel">
+    <div class="container">
+      <h2>About Editkaro.in</h2>
+      <p>
+        Editkaro.in is a creative agency specializing in social media marketing and professional video editing — from gaming edits and eCommerce ads to cinematic storytelling.
+      </p>
+      <p>
+        Our mission is to empower creators and brands through visuals that engage and inspire.
+      </p>
+    </div>
+  </section>
+
+  <section id="service" class="services container">
+    <h2 class="services-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service">
+        <img class="service-icon" src="https://img.icons8.com/fluency/96/video-editing.png" alt="Video Editing">
+        <h3>Video Editing</h3>
+        <p>Professional video edits that capture your brand’s story.</p>
+      </div>
+
+      <div class="service">
+        <img class="service-icon" src="https://img.icons8.com/?size=100&id=6dA0Kx7HWI6F&format=png&color=000000" alt="Social Media">
+        <h3>Social Media Marketing</h3>
+        <p>Boost engagement with viral-ready short-form content.</p>
+      </div>
+
+      <div class="service">
+        <img class="service-icon" src="https://img.icons8.com/fluency/96/color-palette.png" alt="Color Grading">
+        <h3>Color Grading</h3>
+        <p>Enhance visuals with cinematic tones and perfect lighting.</p>
+      </div>
+
+      <div class="service">
+        <img class="service-icon" src="https://img.icons8.com/fluency/96/combo-chart.png" alt="Analytics">
+        <h3>Analytics & Reporting</h3>
+        <p>Track success with detailed campaign analytics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="portfolio container">
+    <h2>Selected Work</h2>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="short">Short-form</button>
+      <button class="filter" data-filter="gaming">Gaming</button>
+      <button class="filter" data-filter="ecommerce">eCommerce</button>
+      <button class="filter" data-filter="anime">Anime</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-category="short" data-video="ScMzIvxBSi4" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/ScMzIvxBSi4/hqdefault.jpg" alt="Short-form Product Teaser">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Short-form: Product Teaser</h3><p class="tags">Short • Ad</p></div>
+      </article>
+
+      <article class="card" data-category="gaming" data-video="2Vv-BfVoq4g" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/2Vv-BfVoq4g/hqdefault.jpg" alt="Gaming Highlights">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Gaming Highlights</h3><p class="tags">Gaming • Edit</p></div>
+      </article>
+
+      <article class="card" data-category="ecommerce" data-video="ysz5S6PUM-U" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/ysz5S6PUM-U/hqdefault.jpg" alt="eCommerce Ad">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>eCommerce Ad</h3><p class="tags">Ads • Brand</p></div>
+      </article>
+
+      <article class="card" data-category="anime" data-video="kXYiU_JCYtU" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/kXYiU_JCYtU/hqdefault.jpg" alt="Anime Style Edit">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Anime Style Edit</h3><p class="tags">Anime • Motion</p></div>
+      </article>
+
+      <article class="card" data-category="short" data-video="VEX_aG00rK4" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/VEX_aG00rK4/hqdefault.jpg" alt="New Product Teaser Video">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>New Product Teaser</h3><p class="tags">Short • Teaser</p></div>
+      </article>
+      
+      <article class="card" data-category="gaming" data-video="vd0t87Mx1j0" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/vd0t87Mx1j0/hqdefault.jpg" alt="Gaming Highlights #7">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Gaming Highlights #7</h3><p class="tags">Gaming • Highlights</p></div>
+      </article>
+      
+      <article class="card" data-category="short" data-video="Bsf3oHOKkUc" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/Bsf3oHOKkUc/hqdefault.jpg" alt="Types of Edit Styles">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Types of Edit Styles</h3><p class="tags">Edit • Showcase</p></div>
+      </article>
+      
+      <article class="card" data-category="ecommerce" data-video="EZvn__1b5os" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/EZvn__1b5os/hqdefault.jpg" alt="Meta Ads for eCommerce">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Meta Ads for eCommerce</h3><p class="tags">eCommerce • Tutorial</p></div>
+      </article>
+      
+      </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>Let’s talk about your next project or collaboration opportunity.</p>
+          <ul class="info-list">
+            <li>📧 <a href="mailto:abhishekkun389@gmail.com">abhishekkun389@gmail.com</a></li>
+            <li>📞 +91-812-7290-159</li>
+          </ul>
+
+          <div class="socials">
+            <ul class="social-list">
+              <li>
+                <a href="https://www.instagram.com/anime_x_arena_016/" target="_blank" aria-label="Instagram">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@anime_x_arena_016" target="_blank" aria-label="YouTube">
+                  <i class="fab fa-youtube"></i>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/abhishek-kushwaha-84b2a42b8/" target="_blank" aria-label="LinkedIn">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h2>Send Us a Message</h2>
+          <form id="contactForm" method="POST" action="https://formsubmit.co/abhishekkun389@gmail.com">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your Name"></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Your Email"></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your Message"></textarea></div>
+            <button class="btn primary contact-submit" type="submit">Send Message</button>
+            <div id="contactFeedback" class="contact-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Editkaro.in — All rights reserved.</p>
+    <p class="credit">Designed & Developed by Abhishek Kushwaha</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close" aria-label="Close">✕</button>
+    <div class="lightbox-inner">
+      <div id="videoWrap" class="video-wrap"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
