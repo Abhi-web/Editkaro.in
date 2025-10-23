@@ -45,12 +45,6 @@ body {
   margin: 0 auto;
 }
 
-/* Make containers a bit more fluid on very large screens */
-@media (min-width: 1400px) {
-  :root { --maxw: 1400px; }
-  .container { width: 88%; }
-}
-
 /* HEADER */
 .site-header {
   padding: 1rem 0;
@@ -92,11 +86,220 @@ body {
   cursor: pointer;
 }
 
+/* small screen hamburger visible / desktop hidden handled in media queries */
+.nav-toggle:focus {
+  outline: 2px dashed var(--accent-2);
+  outline-offset: 3px;
+}
+
 .main-nav {
   list-style: none;
   display: flex;
   gap: 0.75rem;
   align-items: center;
+}
+
+/* Sidebar / mobile menu backdrop */
+.menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1500;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.menu-backdrop.show {
+  display: block;
+  opacity: 1;
+}
+
+/* visually-hidden utility for accessibility */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hamburger (3 bars) */
+.nav-toggle { /* ensure enough hit area */
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger {
+  width: 22px;
+  height: 18px;
+  display: inline-block;
+  position: relative;
+}
+.hamburger span {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--text-light);
+  border-radius: 2px;
+  transition: transform 0.28s ease, opacity 0.18s ease, top 0.28s ease;
+}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 8px; }
+.hamburger span:nth-child(3) { top: 16px; }
+
+/* open state -> X */
+.nav-toggle.open .hamburger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.open .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open .hamburger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Primary nav as a sliding sidebar on mobile */
+.primary-nav {
+  position: relative;
+}
+.primary-nav .sidebar-close {
+  display: none;
+}
+  
+  /* NAV BRAND (inside sidebar) */
+  .nav-brand {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .brand-link { text-decoration: none; color: var(--text-light); display:flex; flex-direction:column; }
+  .brand-logo { font-size: 1.1rem; font-weight: 800; }
+  .brand-tag { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 980px) {
+  /* keep header layout */
+  .hero-top-inner {
+    align-items: center;
+  }
+
+  /* Hide desktop nav and show hamburger */
+  .main-nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  /* Mobile sliding sidebar (now from left) */
+  .primary-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    max-width: 80%;
+    background: linear-gradient(180deg, rgba(15,23,36,0.98), rgba(6,11,20,0.98));
+    box-shadow: 8px 0 30px rgba(2,6,23,0.6);
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(.2,.8,.2,1);
+    z-index: 1600;
+    padding: 2.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* show brand inside sidebar */
+  .nav-brand { display: flex; }
+
+  .primary-nav[aria-hidden="false"] {
+    transform: translateX(0);
+  }
+
+  .primary-nav .sidebar-close {
+    display: block;
+    background: transparent;
+    color: var(--text-light);
+    border: none;
+    font-size: 1.6rem;
+    align-self: flex-start;
+    cursor: pointer;
+  }
+
+  .primary-nav .main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .primary-nav .main-nav a {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+  }
+  
+  /* Active/hover style inside sidebar */
+  .primary-nav .main-nav a:hover, .primary-nav .main-nav a:focus {
+    background: linear-gradient(90deg, rgba(6,182,212,0.08), rgba(34,197,94,0.06));
+    transform: none;
+  }
+
+  /* Staggered fade/slide for sidebar links when open */
+  .primary-nav .main-nav li a {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(1) a {
+    transition-delay: 0.06s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(2) a {
+    transition-delay: 0.12s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(3) a {
+    transition-delay: 0.18s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(4) a {
+    transition-delay: 0.24s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(5) a {
+    transition-delay: 0.30s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* fallback for extra links */
+  .primary-nav[aria-hidden="false"] .main-nav li:nth-child(n+6) a {
+    transition-delay: 0.36s;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Ensure hamburger is never visible on desktop */
+@media (min-width: 981px) {
+  .nav-toggle {
+    display: none !important;
+  }
 }
 
 .main-nav a {
@@ -130,22 +333,11 @@ body {
   align-items: center;
 }
 
-/* Scale hero typography up on larger screens */
-@media (min-width: 1100px) {
-  .hero-text h1 { font-size: 2.5rem; }
-  .hero-inner { grid-template-columns: 1fr 560px; }
-}
-
 .hero-text h1 {
   font-size: 2rem;
   line-height: 1.05;
   margin-bottom: 0.6rem;
   color: var(--text-light);
-}
-
-/* Ensure hero media stacks nicely on small screens */
-@media (max-width: 980px) {
-  .hero-media { margin-top: 1rem; }
 }
 
 .hero-text p {
@@ -206,11 +398,6 @@ body {
   min-height: 260px;
 }
 
-/* Make preview card responsive and avoid very tall images on narrow screens */
-@media (max-width: 520px) {
-  .preview-card img { min-height: 160px; max-height: 260px; }
-}
-
 .play {
   position: absolute;
   left: 50%;
@@ -260,14 +447,6 @@ body {
   display: grid;
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-
-/* Improve card sizing and touch targets on smaller devices */
-@media (max-width: 720px) {
-  .grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
-  .card { border-radius: 10px; }
-  .card-play { padding: 0.5rem; }
-  .filter { padding: 0.5rem 0.8rem; font-size: 0.95rem; }
 }
 
 .service {
@@ -394,11 +573,6 @@ body {
   grid-template-columns: 1fr 420px;
   gap: 1.25rem;
   align-items: start;
-}
-
-/* Make contact card full-width on narrow viewports and increase spacing */
-@media (max-width: 980px) {
-  .contact-card { margin-top: 1rem; }
 }
 
 .contact-info h3 {
@@ -569,16 +743,6 @@ textarea {
   border-radius: 12px;
 }
 
-/* Portrait devices: limit iframe height and use fixed aspect when narrow */
-@media (max-width: 520px) {
-  .video-wrap iframe { height: calc(100vw * 0.56); max-height: 420px; }
-}
-
-/* Desktop: use a more constrained aspect ratio for very wide screens */
-@media (min-width: 1300px) {
-  .video-wrap iframe { height: 480px; }
-}
-
 .close {
   position: absolute;
   right: -18px;
@@ -623,14 +787,6 @@ textarea {
   }
 }
 
-/* Small tweaks for very small devices */
-@media (max-width: 380px) {
-  .site-title { font-size: 1rem; }
-  .hero-text h1 { font-size: 1.1rem; }
-  .btn { padding: 0.55rem 0.8rem; font-size: 0.95rem; }
-  .social-list a { width: 48px; height: 48px; }
-}
-
 @media (max-width: 520px) {
   .thumb img {
     height: 150px;
@@ -643,4 +799,14 @@ textarea {
   .hero-text h1 {
     font-size: 1.25rem;
   }
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.6s ease;
+}
+.visible {
+  opacity: 1;
+  transform: translateY(0);
 }

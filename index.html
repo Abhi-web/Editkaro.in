@@ -16,21 +16,40 @@
     <div class="container hero-top-inner">
       <h1 class="site-title">Editkaro.in Portfolio</h1>
       <p class="site-sub">Showcasing the best video edits and social media content</p>
-      <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
-        <i class="fas fa-bars"></i>
+
+      <!-- Hamburger -->
+      <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
       </button>
-      <nav id="primaryNav" aria-label="Primary">
+
+      <!-- Navigation -->
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary" aria-hidden="true">
+        <div class="nav-brand">
+          <a href="#" class="brand-link">
+            <strong class="brand-logo">Editkaro.in</strong>
+            <span class="brand-tag">Creative Video Studio</span>
+          </a>
+        </div>
+
+        <!-- Close button (inside the panel) -->
+        <button id="navClose" class="sidebar-close" aria-label="Close menu">✕</button>
+
         <ul class="main-nav">
           <li><a href="#">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#service">Service</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Services</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- ==================== HERO ==================== -->
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
@@ -44,11 +63,13 @@
       <div class="hero-media">
         <div class="preview-card" tabindex="0">
           <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Video preview">
+          <div class="play">▶</div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== ABOUT ==================== -->
   <section id="about" class="about-panel">
     <div class="container">
       <h2>About Editkaro.in</h2>
@@ -61,6 +82,7 @@
     </div>
   </section>
 
+  <!-- ==================== SERVICES ==================== -->
   <section id="service" class="services container">
     <h2 class="services-title">Our Services</h2>
     <div class="services-grid">
@@ -90,6 +112,7 @@
     </div>
   </section>
 
+  <!-- ==================== PORTFOLIO ==================== -->
   <section id="portfolio" class="portfolio container">
     <h2>Selected Work</h2>
     <div class="filters">
@@ -101,6 +124,39 @@
     </div>
 
     <div class="grid" id="grid">
+      <!-- (all portfolio cards unchanged – omitted for brevity) -->
+      <article class="card" data-category="short" data-video="VEX_aG00rK4" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/VEX_aG00rK4/hqdefault.jpg" alt="Short Form Client Edit">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Short Form Client Edit</h3><p class="tags">Short • Client</p></div>
+      </article>
+
+      <article class="card" data-category="short" data-video="vd0t87Mx1j0" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/vd0t87Mx1j0/hqdefault.jpg" alt="Dynamic Short Ad">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Dynamic Short Ad</h3><p class="tags">Short • Ad</p></div>
+      </article>
+
+      <article class="card" data-category="anime" data-video="Bsf3oHOKkUc" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/Bsf3oHOKkUc/hqdefault.jpg" alt="Cinematic Anime Edit">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Cinematic Anime Edit</h3><p class="tags">Anime • Cinematic</p></div>
+      </article>
+
+      <article class="card" data-category="ecommerce" data-video="EZvn__1b5os" tabindex="0">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/EZvn__1b5os/hqdefault.jpg" alt="Product Showcase">
+          <div class="card-play">▶</div>
+        </div>
+        <div class="meta"><h3>Product Showcase</h3><p class="tags">eCommerce • Product</p></div>
+      </article>
+
       <article class="card" data-category="short" data-video="ScMzIvxBSi4" tabindex="0">
         <div class="thumb">
           <img src="https://img.youtube.com/vi/ScMzIvxBSi4/hqdefault.jpg" alt="Short-form Product Teaser">
@@ -132,42 +188,10 @@
         </div>
         <div class="meta"><h3>Anime Style Edit</h3><p class="tags">Anime • Motion</p></div>
       </article>
-
-      <article class="card" data-category="short" data-video="VEX_aG00rK4" tabindex="0">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/VEX_aG00rK4/hqdefault.jpg" alt="New Product Teaser Video">
-          <div class="card-play">▶</div>
-        </div>
-        <div class="meta"><h3>New Product Teaser</h3><p class="tags">Short • Teaser</p></div>
-      </article>
-      
-      <article class="card" data-category="gaming" data-video="vd0t87Mx1j0" tabindex="0">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/vd0t87Mx1j0/hqdefault.jpg" alt="Gaming Highlights #7">
-          <div class="card-play">▶</div>
-        </div>
-        <div class="meta"><h3>Gaming Highlights #7</h3><p class="tags">Gaming • Highlights</p></div>
-      </article>
-      
-      <article class="card" data-category="short" data-video="Bsf3oHOKkUc" tabindex="0">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/Bsf3oHOKkUc/hqdefault.jpg" alt="Types of Edit Styles">
-          <div class="card-play">▶</div>
-        </div>
-        <div class="meta"><h3>Types of Edit Styles</h3><p class="tags">Edit • Showcase</p></div>
-      </article>
-      
-      <article class="card" data-category="ecommerce" data-video="EZvn__1b5os" tabindex="0">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/EZvn__1b5os/hqdefault.jpg" alt="Meta Ads for eCommerce">
-          <div class="card-play">▶</div>
-        </div>
-        <div class="meta"><h3>Meta Ads for eCommerce</h3><p class="tags">eCommerce • Tutorial</p></div>
-      </article>
-      
-      </div>
+    </div>
   </section>
 
+  <!-- ==================== CONTACT ==================== -->
   <section id="contact" class="contact">
     <div class="container">
       <div class="contact-grid">
@@ -175,7 +199,7 @@
           <h3>Get in Touch</h3>
           <p>Let’s talk about your next project or collaboration opportunity.</p>
           <ul class="info-list">
-            <li>📧 <a href="mailto:abhishekkun389@gmail.com">abhishekkun389@gmail.com</a></li>
+            <li>✉️ <a href="mailto:abhishekkun389@gmail.com">abhishekkun389@gmail.com</a></li>
             <li>📞 +91-812-7290-159</li>
           </ul>
 
@@ -215,11 +239,13 @@
     </div>
   </section>
 
+  <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
-    <p>&copy; 2025 Editkaro.in — All rights reserved.</p>
+    <p>© 2025 Editkaro.in — All rights reserved.</p>
     <p class="credit">Designed & Developed by Abhishek Kushwaha</p>
   </footer>
 
+  <!-- ==================== LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="close" aria-label="Close">✕</button>
     <div class="lightbox-inner">
@@ -227,6 +253,7 @@
     </div>
   </div>
 
+  <!-- Navigation and the rest of the site scripts are handled in script.js -->
   <script src="script.js"></script>
 </body>
 </html>
